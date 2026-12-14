@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار الكفاءات المهنية التجريبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"><div class="wrap"><p>جارٍ التحميل… / Loading…</p></div></div>
+<div class="modal hidden" id="modal"><div class="card"><h2 id="mTitle"></h2><p id="mText"></p><div class="nav"><button class="btn2" id="mNo"></button><button class="btn" id="mYes"></button></div></div></div>
+<script src="config.js"></script>
+<script>
+/* يحمّل ملفات الأسئلة من مجلد data/ أو من الجذر (إن رُفعت الملفات دون المجلد)، ثم يشغّل الموقع */
+(function(){
+  var files = ['common_ar.js','common_en.js','spec_ar.js','spec_en.js','rubric.js'], i = 0;
+  function load(src, ok, fail){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.body.appendChild(s); }
+  function next(){
+    if (i >= files.length) { var m = document.createElement('script'); m.type = 'module'; m.src = 'app.js'; document.body.appendChild(m); return; }
+    var f = files[i++];
+    load('data/' + f, next, function(){ load(f, next, function(){
+      if (f === 'rubric.js') return next();
+      document.getElementById('app').innerHTML = '<div class="wrap"><p class="err">تعذر تحميل ملف الأسئلة ' + f + '. تأكد من رفعه إلى GitHub داخل مجلد data أو بجانب index.html.</p></div>';
+    }); });
+  }
+  next();
+})();
+</script>
+</body>
+</html>
