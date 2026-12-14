@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "results": {
+      ".read": "auth != null && auth.provider !== 'anonymous' && root.child('admins').child(auth.uid).exists()",
+      ".indexOn": ["createdAt"],
+      "$id": {
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || (auth.provider !== 'anonymous' && root.child('admins').child(auth.uid).exists()))",
+        ".validate": "newData.hasChildren(['uid', 'name', 'school', 'subject', 'lang', 'total']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 100 && newData.child('school').isString() && newData.child('school').val().length > 0 && newData.child('school').val().length <= 120 && newData.child('subject').val().matches(/^(math|intsci|physics|chem|arabic|islamic|social|english|bio)$/) && newData.child('lang').val().matches(/^(ar|en)$/) && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('total').val() <= 100"
+      }
+    }
+  }
+}
